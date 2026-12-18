@@ -142,3 +142,15 @@ button.btn{cursor:pointer;line-height:normal}
 @media (max-width:560px){.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.opt span{transition:none}}
 @media (prefers-reduced-motion:reduce){header nav a::after{transition:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--soft);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.cimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+.card .body{padding:22px 24px 26px}
+.card .num{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:14px;letter-spacing:.04em;color:var(--mute);margin:0 0 10px}
+.card h3{font-size:22px;margin:0 0 8px}
+.card p:not(.num){margin:0;color:var(--mute)}
+.more{display:inline-block;margin-top:24px;font-family:Archivo,Arial,sans-serif;font-weight:800}
+.cta{text-align:center}
+.cta h2{max-width:14em;margin:0 auto 14px}
+.cta p{margin:0 auto 28px;color:var(--mute);max-width:32em}
+.sub{margin-top:-12px}
