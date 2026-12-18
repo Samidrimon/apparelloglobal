@@ -72,7 +72,7 @@ header nav a.navcta{background:var(--bg);color:var(--fg);padding:10px 20px;borde
 .hero-title{font-weight:500;font-size:clamp(34px,6vw,76px);line-height:1.02;letter-spacing:-.04em;max-width:13em;margin:0 auto;overflow-wrap:break-word}
 .lede{margin:28px auto 36px;max-width:30em}
 .btn{border-radius:999px;padding:16px 30px}
-@media (max-width:700px){header nav a:not(.navcta){display:none}header{padding-left:20px}}
+
 .btn.alt:hover{background:var(--fg);color:var(--bg)}
 section{border-top:2px solid var(--line);padding:56px 0}
 h2,h1.ph{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;line-height:1.1;margin:0 0 32px}
@@ -97,3 +97,17 @@ html.nosplash body.locked{overflow:visible;height:auto}
 header nav a[aria-current="page"]{background-size:100% 2px}
 main>section:first-child{border-top:0}
 footer a{color:inherit}
+.menu-btn{display:none;background:var(--bg);color:var(--fg);border:0;border-radius:999px;width:46px;height:46px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.menu-btn span{display:block;width:20px;height:2px;background:currentColor;transition:transform .25s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:760px){
+.menu-btn{display:flex}
+header{padding:8px 8px 8px 22px}
+header nav{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:12px;background:var(--fg);color:var(--bg);border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:19px}
+header nav.open{display:flex}
+header nav a{padding:14px 16px}
+header nav a.navcta{margin-top:6px;padding:14px 16px;text-align:center;background:var(--bg);color:var(--fg)}
+}
+@media (prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
