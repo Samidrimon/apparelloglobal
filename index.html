@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Apparello Global – Apparel sourcing from Bangladesh</title>
-<meta name="claude:search" content="Website for Apparello Global, with its A-monogram logo, an apparel sourcing company in Bangladesh serving brands and buyers worldwide. Opens on a logo-only screen, then shows videos of denim, knitting and dyeing. One-page black-and-white site with services, markets, how an order works, and contact details. Similar to a sourcing agency or garment buying house site.">
+<meta name="claude:search" content="Website for Apparello Global, with its A-monogram logo, an apparel sourcing company in Bangladesh serving brands and buyers worldwide. Opens on a logo-only screen, then a short story, clickable tabs with denim, knitting and dyeing videos, buyer quotes and a buyer FAQ. One-page black-and-white site with services, markets, how an order works, and contact details. Similar to a sourcing agency or garment buying house site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -38,13 +38,34 @@ body.locked{overflow:hidden;height:100%}
 #splash p{margin:0;font-family:Archivo,Arial,sans-serif;font-weight:500;font-size:16px;color:var(--mute);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 .hero-title{font-family:Archivo,Arial,sans-serif;font-weight:900;font-size:clamp(40px,8vw,96px);line-height:.95;letter-spacing:-.04em;margin:0;max-width:11em}
-.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.v{margin:0;position:relative}
-.v video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#000;border:2px solid var(--line)}
-.v.empty video{visibility:hidden}
-.v.empty::after{content:"Video coming soon";position:absolute;inset:0 0 auto;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;border:2px solid var(--line);font-family:Archivo,Arial,sans-serif;font-weight:500}
-.v figcaption{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:18px;margin-top:10px}
 .note{margin:16px 0 0;font-size:15px;color:var(--mute)}
+.statement{background:var(--fg);color:var(--bg);border-top:0;margin:0 -24px;padding:72px 24px}
+.statement h2{font-size:clamp(34px,6vw,72px);letter-spacing:-.035em;line-height:1;max-width:12em;margin:0 0 32px}
+.statement p{max-width:34em;font-size:clamp(19px,2.2vw,23px);margin:0 0 18px;opacity:.85}
+.statement p.last{font-family:Archivo,Arial,sans-serif;font-weight:800;opacity:1;margin:30px 0 0}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:28px}
+.tab{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:clamp(18px,3vw,26px);padding:14px 24px;background:none;border:0;border-bottom:6px solid transparent;margin-bottom:-2px;color:var(--mute);cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.panel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+.stage{position:relative}
+.stage video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#000;border:2px solid var(--line)}
+.stage.empty video{visibility:hidden}
+.stage.empty::after{content:"Video coming soon";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;border:2px solid var(--line);font-family:Archivo,Arial,sans-serif;font-weight:500}
+.panel h3{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+.panel p{margin:0;color:var(--mute)}
+.note{margin:16px 0 0;font-size:15px;color:var(--mute)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.quotes blockquote{margin:0;padding:24px;border:2px solid var(--line);font-size:21px;line-height:1.4}
+.quotes cite{display:block;margin-top:16px;font-family:Archivo,Arial,sans-serif;font-style:normal;font-weight:500;font-size:15px;color:var(--mute)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:clamp(18px,2.4vw,22px)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;transition:transform .25s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;max-width:40em;color:var(--mute)}
+@media (max-width:720px){.panel{grid-template-columns:1fr}.tab{padding:12px 14px}.statement{padding:56px 24px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .logo{display:block;width:min(100%,620px);height:auto;margin-left:-6px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:invert(1)}}
@@ -54,6 +75,15 @@ body.locked{overflow:hidden;height:100%}
 .btn:hover{background:var(--bg);color:var(--fg)}
 .btn.alt{background:var(--bg);color:var(--fg);margin-left:10px}
 .btn:active{transform:translateY(1px)}
+header{background:var(--fg);color:var(--bg);border:0;border-radius:999px;padding:10px 10px 10px 24px;margin:14px auto 0;max-width:780px;top:calc(env(safe-area-inset-top,0px) + 12px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+header nav{align-items:center;gap:20px}
+header nav a.navcta{background:var(--bg);color:var(--fg);padding:10px 20px;border-radius:999px;font-weight:800}
+.hero{position:relative;text-align:center;padding:96px 0 72px}
+.hero::before{content:"";position:absolute;left:-10%;right:-10%;top:42%;height:220px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--fg) 13%,transparent) 50%,transparent);filter:blur(48px)}
+.hero-title{font-weight:500;font-size:clamp(44px,8.5vw,108px);line-height:.98;letter-spacing:-.045em;max-width:11em;margin:0 auto}
+.lede{margin:28px auto 36px;max-width:30em}
+.btn{border-radius:999px;padding:16px 30px}
+@media (max-width:700px){header nav a:not(.navcta){display:none}header{padding-left:20px}}
 .btn.alt:hover{background:var(--fg);color:var(--bg)}
 section{border-top:2px solid var(--line);padding:56px 0}
 h2{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;line-height:1.1;margin:0 0 32px}
@@ -72,7 +102,7 @@ h3{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:21px;margin:0 
 .contact a.big:hover{background:var(--fg);color:var(--bg);padding-left:12px}
 footer{border-top:2px solid var(--line);padding:24px 0;font-family:Archivo,Arial,sans-serif;font-size:14px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media (max-width:560px){header nav{gap:14px;font-size:14px}.btn.alt{margin:12px 0 0}.hero{padding-top:48px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>*{animation:none}#splash{transition:none}#splash p{animation:none}.btn,.contact a.big,header nav a{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>*{animation:none}#splash{transition:none}.tab,summary::after{transition:none}#splash p{animation:none}.btn,.contact a.big,header nav a{transition:none}}
 </style>
 </head>
 <body class="locked">
@@ -83,7 +113,7 @@ footer{border-top:2px solid var(--line);padding:24px 0;font-family:Archivo,Arial
 <div class="wrap">
 <header>
   <a href="#top" style="text-decoration:none">Apparello Global</a>
-  <nav aria-label="Main"><a href="#services">Services</a><a href="#markets">Markets</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#markets">Markets</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="navcta" href="mailto:apparelloglobal@gmail.com?subject=Sourcing%20inquiry">Get a quote</a></nav>
 </header>
 
 <main id="top">
@@ -94,12 +124,23 @@ footer{border-top:2px solid var(--line);padding:24px 0;font-family:Archivo,Arial
   <a class="btn alt" href="https://wa.me/8801628535108">Message on WhatsApp</a>
 </div>
 
+<section class="statement" id="about">
+  <h2>Sourcing apparel should feel simple.</h2>
+  <p>Buying from overseas usually means long sampling rounds, late fabric, missed ship dates and many people to chase.</p>
+  <p>We take that work on in Bangladesh. You send one brief, and one team follows it through sampling, production and shipping.</p>
+  <p class="last">One team. One brief. Shipped as approved.</p>
+</section>
+
 <section id="videos">
   <h2>Denim, knitting and dyeing</h2>
-  <div class="vids">
-    <figure class="v"><video muted loop playsinline preload="metadata"><source src="videos/denim.mp4" type="video/mp4"></video><figcaption>Denim</figcaption></figure>
-    <figure class="v"><video muted loop playsinline preload="metadata"><source src="videos/knitting.mp4" type="video/mp4"></video><figcaption>Knitting</figcaption></figure>
-    <figure class="v"><video muted loop playsinline preload="metadata"><source src="videos/dyeing.mp4" type="video/mp4"></video><figcaption>Dyeing</figcaption></figure>
+  <div class="tabs" role="tablist" aria-label="Capabilities">
+    <button class="tab" role="tab" id="tab-denim" data-k="denim" aria-selected="true" aria-controls="panel">Denim</button>
+    <button class="tab" role="tab" id="tab-knitting" data-k="knitting" aria-selected="false" tabindex="-1" aria-controls="panel">Knitting</button>
+    <button class="tab" role="tab" id="tab-dyeing" data-k="dyeing" aria-selected="false" tabindex="-1" aria-controls="panel">Dyeing</button>
+  </div>
+  <div class="panel" id="panel" role="tabpanel" aria-labelledby="tab-denim">
+    <div class="stage" id="stage"><video id="pv" muted loop playsinline autoplay preload="metadata"></video></div>
+    <div><h3 id="pt">Denim</h3><p id="pd">Jeans, jackets and shorts in rigid and stretch denim, with wash and finish development.</p></div>
   </div>
   <p class="note">Illustrative videos.</p>
 </section>
@@ -139,6 +180,25 @@ footer{border-top:2px solid var(--line);padding:24px 0;font-family:Archivo,Arial
   </ol>
 </section>
 
+<section id="quotes">
+  <h2>What buyers say</h2>
+  <div class="quotes">
+    <blockquote>“Add a real buyer quote here.”<cite>Buyer name, company, country</cite></blockquote>
+    <blockquote>“Add a real buyer quote here.”<cite>Buyer name, company, country</cite></blockquote>
+    <blockquote>“Add a real buyer quote here.”<cite>Buyer name, company, country</cite></blockquote>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Buyer questions</h2>
+  <details><summary>What is your minimum order quantity?</summary><p>It depends on the style, fabric and factory. Send us your brief and we confirm the minimum before you commit to anything.</p></details>
+  <details><summary>How long do samples take?</summary><p>Timing depends on the style and fabric. We confirm the sample date when we receive your brief, and we keep you updated until you approve.</p></details>
+  <details><summary>What is the production lead time?</summary><p>It depends on the order size, the fabric and the season. We give you a clear delivery date before the order is placed.</p></details>
+  <details><summary>Can you meet our compliance and testing requirements?</summary><p>We work to your buyer’s requirements and coordinate the tests and documents you ask for. Tell us your standards in the brief.</p></details>
+  <details><summary>Can you develop styles from my designs?</summary><p>Yes. Send a tech pack, a sketch or a reference garment and we turn it into a sample.</p></details>
+  <details><summary>How do I start?</summary><p>Email apparelloglobal@gmail.com or message us on WhatsApp with your style details, target quantity and price.</p></details>
+</section>
+
 <section id="contact" class="contact">
   <h2>Start a conversation</h2>
   <a class="big" href="mailto:apparelloglobal@gmail.com">apparelloglobal@gmail.com</a>
@@ -159,11 +219,17 @@ sp.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.pre
 window.addEventListener('wheel',function(e){if(e.deltaY>10)enter()},{passive:true});
 var y0=null;sp.addEventListener('touchstart',function(e){y0=e.touches[0].clientY},{passive:true});
 sp.addEventListener('touchend',function(e){if(y0!==null&&y0-e.changedTouches[0].clientY>40)enter()});
-var figs=document.querySelectorAll('.v');
-figs.forEach(function(f){var v=f.querySelector('video'),src=f.querySelector('source');
-src.addEventListener('error',function(){f.classList.add('empty')});
-window.addEventListener('load',function(){if(v.networkState===3)f.classList.add('empty')});});
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video');if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35});figs.forEach(function(f){io.observe(f)})}
+var tabs=document.querySelectorAll('.tab'),pv=document.getElementById('pv'),st=document.getElementById('stage');
+var T={denim:['Denim','Jeans, jackets and shorts in rigid and stretch denim, with wash and finish development.'],knitting:['Knitting','T-shirts, polos, sweatshirts and knit tops, from jersey to fleece and rib.'],dyeing:['Dyeing','Fabric dyeing and finishing, matched to your approved shade standards before bulk production.']};
+function play(){var p=pv.play();if(p&&p.catch)p.catch(function(){})}
+function show(k,focus){tabs.forEach(function(t){var on=t.dataset.k===k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on){document.getElementById('panel').setAttribute('aria-labelledby',t.id);if(focus)t.focus()}});
+document.getElementById('pt').textContent=T[k][0];document.getElementById('pd').textContent=T[k][1];
+st.classList.remove('empty');pv.src='videos/'+k+'.mp4';pv.load();play()}
+pv.addEventListener('error',function(){st.classList.add('empty')});
+tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t.dataset.k)});
+t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n===null)return;e.preventDefault();show(tabs[(n+tabs.length)%tabs.length].dataset.k,true)})});
+show('denim');
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play();else pv.pause()})},{threshold:.35}).observe(st)}
 })();
 </script>
 </body>
