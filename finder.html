@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product finder – Apparello Global</title>
+<meta name="description" content="Answer five quick questions about your product and turn them into a brief for Apparello Global.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a href="index.html" style="text-decoration:none">Apparello Global</a>
+  <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <nav id="nav" aria-label="Main"><a href="services.html">Services</a><a href="products.html" aria-current="page">Products</a><a href="markets.html">Markets</a><a href="process.html">Process</a><a href="faq.html">FAQ</a><a class="navcta" href="contact.html">Get a quote</a></nav>
+</header>
+<main id="top">
+<section id="finder">
+  <h1 class="ph">Product finder</h1>
+  <p class="sub">Answer five quick questions and we will turn your answers into a brief you can send to us.</p>
+  <div class="fwrap">
+    <div id="fflow">
+      <p class="fstep" id="fstep" aria-live="polite"></p>
+      <div class="fbar"><span id="fprog"></span></div>
+      <h2 id="fq" tabindex="-1"></h2>
+      <div class="fopts" id="fopts"></div>
+      <button class="fback" id="fback" type="button" hidden>Back</button>
+    </div>
+    <div class="fres" id="fresult" hidden>
+      <h2 tabindex="-1" id="frh">Your brief</h2>
+      <dl id="fdl"></dl>
+      <p id="fnext"></p>
+      <div class="acts">
+        <button class="btn" id="fsend" type="button">Send this brief</button>
+        <a class="btn alt" id="fwa" href="https://wa.me/8801628535108" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button class="fback" id="frestart" type="button">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 Apparello Global</span><span><a href="mailto:apparelloglobal@gmail.com">apparelloglobal@gmail.com</a> &nbsp; <a href="tel:+8801628535108">+880 1628 535108</a></span></footer>
+</div>
+<script>
+(function(){
+var ITEMS={'Denim':['Jeans','Jackets','Shorts','Skirts'],'Woven':['Shirts','Trousers','Shorts','Dresses'],'Knitwear':['T-shirts','Polo shirts','Sweatshirts'],'Outerwear':['Jackets','Casual outerwear'],'Bottomwear':['Chinos','Cargo pants','Casual trousers'],'Special development':['Wash development','Prints','Embroidery']};
+var Q=[
+{k:'cat',q:'What are you looking for?',o:Object.keys(ITEMS)},
+{k:'item',q:'Which item?',o:function(a){return ITEMS[a.cat]}},
+{k:'qty',q:'About how many pieces per style?',o:['Under 1,000','1,000 to 5,000','More than 5,000','Not sure yet']},
+{k:'mkt',q:'Where will you sell?',o:['North America','Europe','Asia-Pacific','Middle East, Africa or Latin America','Other']},
+{k:'stage',q:'Where are you in the process?',o:['I have a tech pack','I have a sample or reference garment','I only have an idea']}
+];
+var NEXT={'I have a tech pack':'You are ready to start sampling. Send us your tech pack and we will review it, confirm fabrics and trims, and share a sample plan.','I have a sample or reference garment':'We can work from your reference garment. We prepare the tech pack and measurements, then develop a sample for your approval.','I only have an idea':'Start with product development. We help you choose fabrics, fit and details, then develop your first sample.'};
+var a={},i=0,used=false;
+function $(id){return document.getElementById(id)}
+var flow=$('fflow'),res=$('fresult'),q=$('fq'),opts=$('fopts'),back=$('fback');
+function qtyText(){return a.qty==='Not sure yet'?'not decided yet':a.qty+' pieces per style'}
+function brief(){return 'Hello Apparello Global. I am looking for '+a.item.toLowerCase()+' ('+a.cat+'). Order size: '+qtyText()+'. Selling in: '+a.mkt+'. Stage: '+a.stage+'.'}
+function render(){
+res.hidden=true;flow.hidden=false;
+var s=Q[i];$('fstep').textContent='Step '+(i+1)+' of '+Q.length;$('fprog').style.width=(i/Q.length*100)+'%';
+q.textContent=s.q;opts.textContent='';
+(typeof s.o==='function'?s.o(a):s.o).forEach(function(t){var b=document.createElement('button');b.type='button';b.className='fopt';b.textContent=t;
+b.addEventListener('click',function(){a[s.k]=t;used=true;i++;if(i<Q.length)render();else done()});opts.appendChild(b)});
+back.hidden=i===0;if(used)q.focus({preventScroll:true})}
+function done(){
+flow.hidden=true;res.hidden=false;$('fprog').style.width='100%';
+var dl=$('fdl');dl.textContent='';
+[['Looking for',a.cat+': '+a.item],['Order size',qtyText().charAt(0).toUpperCase()+qtyText().slice(1)],['Selling in',a.mkt],['Stage',a.stage]].forEach(function(r){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=r[0];dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd)});
+$('fnext').textContent=NEXT[a.stage]+' We confirm the minimum order for your style before you commit to anything.';
+$('fwa').href='https://wa.me/8801628535108?text='+encodeURIComponent(brief());
+$('frh').focus({preventScroll:true})}
+back.addEventListener('click',function(){if(i>0){i--;render()}});
+$('frestart').addEventListener('click',function(){a={};i=0;render()});
+$('fsend').addEventListener('click',function(){try{sessionStorage.setItem('apg_brief',JSON.stringify({cat:a.cat,item:a.item,qty:a.qty,mkt:a.mkt,stage:a.stage,text:brief()}))}catch(e){}location.href='contact.html'});
+render();
+})();
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

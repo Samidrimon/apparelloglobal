@@ -43,7 +43,7 @@
       </div>
       <label class="f"><span>Product interest</span>
         <select name="product_interest">
-          <option>Denim</option><option>Knitwear</option><option>Woven garments</option><option>Outerwear</option><option>Activewear</option><option>Other or not sure yet</option>
+          <option>Denim</option><option>Woven</option><option>Knitwear</option><option>Outerwear</option><option>Bottomwear</option><option>Special development</option><option>Other or not sure yet</option>
         </select></label>
       <label class="f"><span>Estimated order quantity</span><input type="text" name="order_quantity" placeholder="For example, 3,000 pieces per style"></label>
       <label class="f"><span>Message</span><textarea name="message" required placeholder="Tell us about your styles, fabrics, target price and delivery date."></textarea></label>
@@ -81,6 +81,20 @@ fetch('https://formsubmit.co/ajax/apparelloglobal@gmail.com',{method:'POST',head
 .catch(function(){s.textContent='Sorry, the form did not send. Please email apparelloglobal@gmail.com or message us on WhatsApp.'})
 .then(function(){b.disabled=false});
 });
+})();
+</script>
+<script>
+(function(){
+var raw;try{raw=sessionStorage.getItem('apg_brief')}catch(e){}
+if(!raw)return;var d;try{d=JSON.parse(raw)}catch(e){return}
+var f=document.getElementById('inq');if(!f)return;
+var sel=f.elements['product_interest'];
+if(sel&&d.cat){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===d.cat)sel.selectedIndex=i}}
+if(f.elements['order_quantity']&&d.qty&&d.qty!=='Not sure yet')f.elements['order_quantity'].value=d.qty+' pieces per style';
+if(f.elements['message']&&d.text)f.elements['message'].value=d.text;
+if(d.stage==='I only have an idea'){var r=f.querySelector('input[value="Product development"]');if(r)r.checked=true}
+var s=document.getElementById('fstatus');if(s)s.textContent='Your brief from the product finder is filled in. You can edit it before sending.';
+try{sessionStorage.removeItem('apg_brief')}catch(e){}
 })();
 </script>
 <script src="menu.js"></script>
