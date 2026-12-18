@@ -11,10 +11,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:2px solid var(--line);font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:17px}
 header nav{display:flex;gap:22px;font-weight:500;font-size:16px}
 header nav a{text-decoration:none}
-header nav a{position:relative}
-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
-header nav a:hover::after,header nav a[aria-current="page"]::after{transform:scaleX(1)}
-header nav a.navcta::after{display:none}
+header nav{position:relative;gap:2px}
+header nav a{position:relative;z-index:1;padding:8px 15px;border-radius:999px}
+.nav-pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:color-mix(in srgb,var(--fg) 9%,transparent);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
+.nav-pill.still{transition:none}
+header nav a.navcta{margin-left:8px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
+header nav a.navcta:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .hero{padding:72px 0 56px}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .hero>*{animation:rise .7s ease both}
@@ -110,7 +112,6 @@ header nav{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;f
 header nav.open{display:flex}
 header nav a{padding:14px 16px}
 header nav a.navcta{margin-top:6px;padding:14px 16px;text-align:center;background:var(--fg);color:var(--bg)}
-header nav a::after{left:16px;right:16px;bottom:8px}
 }
 @media (prefers-reduced-motion:reduce){.menu-btn span{transition:none}}
 .sub{max-width:36em;font-size:clamp(19px,2.2vw,22px);color:var(--mute);margin:-12px 0 40px}
@@ -141,7 +142,7 @@ button.btn{cursor:pointer;line-height:normal}
 @media (max-width:860px){.cgrid{grid-template-columns:1fr;gap:44px}}
 @media (max-width:560px){.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.opt span{transition:none}}
-@media (prefers-reduced-motion:reduce){header nav a::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.nav-pill,header nav a.navcta,.card,.cimg{transition:none}.card:hover,.card:hover .cimg,header nav a.navcta:hover{transform:none}@view-transition{navigation:none}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--soft);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .cimg{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
@@ -154,3 +155,11 @@ button.btn{cursor:pointer;line-height:normal}
 .cta h2{max-width:14em;margin:0 auto 14px}
 .cta p{margin:0 auto 28px;color:var(--mute);max-width:32em}
 .sub{margin-top:-12px}
+@media (max-width:760px){.nav-pill{display:none}header nav a[aria-current="page"]:not(.navcta){background:color-mix(in srgb,var(--fg) 8%,transparent);border-radius:14px}}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.08)}
+.cimg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover .cimg{transform:scale(1.04)}
+.card{isolation:isolate}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
